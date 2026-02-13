@@ -1,0 +1,101 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #0a1026, #0d1b3d);
+  color: #eaeaf0;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 500px;
+  margin: auto;
+  z-index: 10;
+  position: relative;
+}
+
+.container img {
+  width: 170px;
+}
+
+h1 {
+  color: #f8c0d8;
+}
+
+.buttons {
+  margin-top: 25px;
+}
+
+button {
+  padding: 14px 32px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#yes {
+  background: linear-gradient(135deg, #ff5fa2, #ff87c2);
+}
+
+#no {
+  background: #1f2a55;
+  color: #eaeaf0;
+  margin-left: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* LOVE MESSAGE */
+.love-message {
+  margin: 30px 0;
+  opacity: 0;
+  transform: scale(0);
+  z-index: 10;
+  position: relative;
+}
+
+.love-message.show {
+  animation: pop 0.6s ease forwards;
+}
+
+.love-message h2 {
+  color: #ff87c2;
+}
+
+/* FLOATING PHOTOS */
+#floatingPhotos {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-photo {
+  position: absolute;
+  width: 120px;
+  border-radius: 16px;
+  opacity: 0;
+  animation: pop 0.5s ease forwards, float 10s ease-in-out infinite;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -40px); }
+  100% { transform: translate(0, 0); }
+}
+#floatingImages img {
+  pointer-events: none;
+  transition: transform 0.15s ease-out;
+}
